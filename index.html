@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anumukonda Sri Sai – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CHANGE YOUR COLOURS HERE ===== */
+:root{
+  --bg:#1b0b3d; --bg2:#2a1363; --text:#f3ecff; --muted:#b9a6e0;
+  --accent:#ffd166;   /* gold  */
+  --accent2:#ff6bd6;  /* pink  */
+  --skin:#f2c9a5; --hair:#3a2418; --shirt:#7c4dff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 50% 15%,#3a1a8f 0%,var(--bg) 65%) fixed;color:var(--text);font-family:'Poppins',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+section{position:relative;min-height:100vh;padding:110px 8vw}
+h2.title{font-size:clamp(2rem,5vw,3.6rem);font-weight:600;margin-bottom:40px}
+h2.title span,.hl{color:var(--accent)}
+
+/* cursor glow */
+#cur{position:fixed;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen}
+#cur.big{width:64px;height:64px;background:#ffd16622}
+
+/* header + socials */
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;z-index:50;background:linear-gradient(var(--bg),transparent)}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.mail{position:absolute;left:50%;transform:translateX(-50%);font-size:.85rem;color:var(--muted)}
+nav a{margin-left:28px;font-size:.78rem;letter-spacing:.15em;font-weight:500;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--accent2);transition:width .3s}
+nav a:hover::after{width:100%}
+.social{position:fixed;left:2vw;bottom:90px;display:flex;flex-direction:column;gap:18px;z-index:50;font-size:.7rem;font-weight:600;color:var(--muted)}
+.social a{writing-mode:vertical-rl;transform:rotate(180deg);transition:.3s}
+.social a:hover{color:var(--accent);transform:rotate(180deg) translateY(-4px)}
+
+/* hero */
+#hero{display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding-top:0}
+#hero .l,#hero .r{position:relative;z-index:2;flex:1}
+#hero .r{text-align:right}
+.hello{color:var(--muted);font-size:1.1rem}
+.name{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:700;line-height:1.05;text-transform:uppercase}
+.pass{color:var(--muted);font-size:1.1rem}
+.rot{height:1.2em;overflow:hidden;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;color:var(--accent2);position:relative}
+.rot span{display:block;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s}
+#cv{position:absolute;inset:0;z-index:1}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.3em;color:var(--muted);z-index:2}
+.scroll::after{content:"";display:block;margin:10px auto 0;width:2px;height:40px;background:linear-gradient(var(--accent),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.sw{position:absolute;right:5vw;bottom:28px;z-index:3;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:30px;padding:10px 20px;font:500 .8rem Poppins,sans-serif;cursor:pointer;transition:.3s}.sw:hover{background:var(--accent);color:var(--bg)}
+/* about */
+#about{display:flex;align-items:center}
+#about p{max-width:780px;font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.8;color:#c5d0dd}
+#about b{color:var(--accent)}
+
+/* what i do */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--bg2);border:1px solid #ffffff12;border-radius:20px;padding:34px;transition:.4s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd16626,transparent 60%);opacity:0;transition:.4s}
+.card:hover{transform:translateY(-10px);border-color:var(--accent)}
+.card:hover::before{opacity:1}
+.card h3{font-size:1.6rem;color:var(--accent2);margin-bottom:14px;position:relative}
+.card p{color:var(--muted);line-height:1.7;position:relative;font-size:.95rem}
+.card small{display:block;margin-top:18px;color:var(--accent);position:relative;font-size:.8rem}
+
+/* career */
+.tl{position:relative;max-width:900px;margin:0 auto}
+.tl .line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffffff18}
+.tl .fill{position:absolute;left:50%;top:0;width:2px;height:0;background:linear-gradient(var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+.tl .dot{position:absolute;left:50%;width:14px;height:14px;margin-left:-6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 18px var(--accent2);top:0}
+.item{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-bottom:90px;opacity:0;transform:translateY(50px);transition:1s}
+.item.in{opacity:1;transform:none}
+.item h4{font-size:1.7rem;line-height:1.2}
+.item h4 em{display:block;font-style:normal;color:var(--muted);font-size:.9rem;margin-top:6px;font-weight:400}
+.item .yr{font-size:2rem;font-weight:600;color:var(--accent);text-align:right}
+.item p{color:var(--muted);line-height:1.7;font-size:.95rem}
+
+/* work: horizontal scroll */
+#work{padding:0;height:260vh}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.sticky h2{padding:0 8vw}
+.track{display:flex;gap:6vw;padding:0 8vw;will-change:transform}
+.proj{flex:0 0 min(70vw,520px)}
+.proj .no{font-size:3.4rem;font-weight:700;color:transparent;-webkit-text-stroke:1px var(--accent)}
+.proj h3{font-size:1.3rem;margin:6px 0}
+.proj p{color:var(--muted);font-size:.85rem;margin-bottom:16px}
+.shot{height:240px;border-radius:18px;position:relative;overflow:hidden;transition:.5s;display:grid;place-items:center}
+.proj:hover .shot{transform:scale(1.04) rotate(-1deg)}
+.shot i{width:84px;height:160px;border-radius:16px;background:#0008;border:3px solid #fff3;box-shadow:0 20px 40px #0006;transform:rotate(-8deg)}
+.shot i+i{transform:rotate(8deg) translateY(18px);margin-left:-20px}
+.bar{position:absolute;left:8vw;right:8vw;bottom:6vh;height:3px;background:#ffffff14}
+.bar div{height:100%;width:0;background:var(--accent2)}
+
+/* arsenal */
+#arsenal{overflow:hidden;text-align:center}
+.cloud{position:relative;height:60vh}
+.chip{position:absolute;padding:12px 22px;border-radius:50px;background:var(--bg2);border:1px solid var(--accent);font-size:.9rem;animation:fl 6s ease-in-out infinite;transition:.3s;cursor:default}
+.chip:hover{background:var(--accent);color:var(--bg);transform:scale(1.2)}
+@keyframes fl{50%{transform:translateY(-24px)}}
+
+/* contact */
+#contact{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:end}
+#contact h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+#contact small{color:var(--muted);display:block;margin:18px 0 4px;font-size:.75rem}
+#contact a.ln{display:block;margin:6px 0;border-bottom:1px solid #fff3;width:max-content;transition:.3s}
+#contact a.ln:hover{color:var(--accent);border-color:var(--accent);padding-right:10px}
+
+@media(max-width:800px){
+  .social,.mail{display:none}
+  #hero{flex-direction:column;justify-content:flex-end;gap:20px;padding-bottom:90px;text-align:center}
+  #hero .r{text-align:center}
+  .item{grid-template-columns:1fr;gap:10px}.item .yr{text-align:left}
+  #contact{grid-template-columns:1fr}
+  .tl .line,.tl .fill,.tl .dot{left:0}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<header>
+  <a href="#hero" class="logo">AS</a>
+  <span class="mail">anumukondasrisaianumukonda@gmail.com</span>
+  <nav><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#contact">CONTACT</a></nav>
+</header>
+<div class="social"><a href="https://github.com/anumukondasrisaianumukonda-lgtm" target="_blank">GITHUB</a><a href="https://www.linkedin.com/in/saianumukonda2008" target="_blank">LINKEDIN</a><a href="https://www.instagram.com/sai.05.02" target="_blank">INSTAGRAM</a></div>
+
+<section id="hero">
+  <canvas id="cv"></canvas>
+  <div class="l"><div class="hello">Hello! I’m</div><div class="name">Anumukonda<br>Sri Sai</div></div>
+  <div class="r"><div class="pass">A Passionate</div><div class="rot" id="rot"></div></div>
+  <button id="sw" class="sw">Avatar ↻</button><div class="scroll">SCROLL</div>
+</section>
+
+<section id="about">
+  <p data-r>A passionate <b>Artificial Intelligence</b> student with a strong interest in technology, programming and problem solving. I am currently pursuing my <b>B.Sc in Artificial Intelligence</b>. I enjoy exploring new technologies and developing practical solutions through programming and innovation.<br><br><b>Always Learning | Always Building | Always Improving</b></p>
+</section>
+
+<section id="what">
+  <h2 class="title">What I <span>Do</span></h2>
+  <div class="cards">
+    <div class="card"><h3>WEB DEVELOPMENT</h3><p>Building interactive, responsive web apps and dashboards that are simple to use and nice to look at.</p><small>HTML · CSS · JavaScript · Flask · Streamlit</small></div>
+    <div class="card"><h3>AI / ML</h3><p>Studying Artificial Intelligence and turning ideas into working solutions with Python.</p><small>Python · SQL · MongoDB · Machine Learning</small></div>
+    <div class="card"><h3>PROBLEM SOLVING</h3><p>Breaking big problems into small steps and building practical solutions through code.</p><small>DSA · Logic · APIs</small></div>
+  </div>
+</section>
+
+<section id="career">
+  <h2 class="title" style="text-align:center">My education &amp; <span>journey</span></h2>
+  <div class="tl" id="tl">
+    <div class="line"></div><div class="fill" id="fill"></div><div class="dot" id="dot"></div>
+    <div class="item"><div><h4>B.Sc. Artificial Intelligence<em>P.B. Siddhartha College of Arts &amp; Science</em></h4></div><div><div class="yr">2025 – Present</div><p>2nd Year. Pursuing a degree in AI with an interest in Machine Learning, Data Science and emerging technologies. Building practical knowledge in Python, Data Structures, DBMS, SQL and MongoDB, and strengthening problem-solving skills through hands-on projects.</p></div></div>
+    <div class="item"><div><h4>Projects &amp; Self-learning<em>Personal projects</em></h4></div><div><div class="yr">Always building</div><p>Built a student learning dashboard and a weather forecasting app using Python, web technologies and APIs.</p></div></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sticky">
+    <h2 class="title">My <span>Work</span></h2>
+    <div class="track" id="track"></div>
+    <div class="bar"><div id="prog"></div></div>
+  </div>
+</section>
+
+<section id="arsenal">
+  <h2 class="title">My <span>Arsenal</span></h2>
+  <div class="cloud" id="cloud"></div>
+</section>
+
+<section id="contact">
+  <div><h2>CONTACT</h2><small>Email</small>anumukondasrisaianumukonda@gmail.com<small>Phone</small>+91 96526 88499</div>
+  <div><small>Social</small><a class="ln" href="https://github.com/anumukondasrisaianumukonda-lgtm" target="_blank">Github ↗</a><a class="ln" href="https://www.linkedin.com/in/saianumukonda2008" target="_blank">LinkedIn ↗</a><a class="ln" href="https://www.instagram.com/sai.05.02" target="_blank">Instagram ↗</a></div>
+  <div><small>Designed and Developed by</small><span class="hl">Anumukonda Sri Sai</span><small>© 2026</small></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- cursor ---------- */
+const cur=$('#cur'); let mx=0,my=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,.card,.chip,.proj').forEach(el=>{el.onmouseenter=()=>cur.classList.add('big');el.onmouseleave=()=>cur.classList.remove('big')});
+
+/* ---------- rotating hero text ---------- */
+const words=['FULL-STACK','DEVELOPER','AI / ML'], rot=$('#rot');
+rot.innerHTML=words.map((w,i)=>`<span style="position:${i?'absolute':'relative'};top:0;right:0;transform:translateY(${i?'100%':'0'})">${w}</span>`).join('');
+let wi=0; setInterval(()=>{const s=rot.children,c=s[wi];wi=(wi+1)%words.length;const n=s[wi];
+  n.style.transition='none';n.style.transform='translateY(100%)';n.offsetHeight;n.style.transition='';
+  c.style.transform='translateY(-100%)';n.style.transform='translateY(0)'},2200);
+
+/* ---------- 3D avatar (built from shapes; swap for a .glb later) ---------- */
+(function(){
+  if(!window.THREE)return;
+  const cv=$('#cv'),r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,60);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o));
+  const skin=M(css('--skin')),hair=M(css('--hair'),{roughness:.8}),hood=M(css('--shirt'),{roughness:.75}),
+        gold=M(css('--accent'),{metalness:.6,roughness:.3}),white=M(0xffffff),dark=M(0x1a1020);
+  const av=new THREE.Group();sc.add(av);
+  const add=(g,m,p,s,par)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);if(s)o.scale.set(...s);(par||av).add(o);return o};
+  const S=(r,w=40)=>new THREE.SphereGeometry(r,w,w), Bx=(a,b,c)=>new THREE.BoxGeometry(a,b,c), Cy=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,24);
+  const glowM=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.1});
+  let head,lids;
+  const mkHead=()=>{head=new THREE.Group();head.position.y=.2;av.add(head);lids=[]};
+  const eye=(s,x,y,z,iris)=>{ // simple cartoon eye + lid
+    add(S(.2),white,[s*x,y,z],[1.1,1.1,.5],head);add(S(.12),M(iris),[s*x,y,z+.08],[1,1,.4],head);
+    add(S(.06),dark,[s*x,y,z+.13],[1,1,.4],head);add(S(.03),white,[s*x+s*.04,y+.05,z+.16],null,head);};
+  const lid=(s,x,y,z,m)=>lids.push(add(S(.24),m,[s*x,y+.18,z+.03],[1.1,.01,.5],head));
+  const smile=(w,y,z,c)=>add(new THREE.TorusGeometry(w,.045,12,30,Math.PI),M(c),[0,y,z],[1,.8,1],head).rotation.z=Math.PI;
+  const ears=(m,x)=>[-1,1].forEach(s=>add(S(.22),m,[s*x,-.12,0],[.5,1,.6],head));
+  const hoodie=m=>{add(S(1,48),m,[0,-3,0],[2.4,1.8,1.25]);add(new THREE.TorusGeometry(.85,.3,20,40),m,[0,-1.45,.05]).rotation.x=Math.PI/2.2;
+    add(Cy(.46,.52,.7),skin,[0,-1.2,0]);[-1,1].forEach(s=>add(Cy(.04,.04,.9),white,[s*.3,-2.2,1.2]))};
+  const AV={
+   Boy(){hoodie(hood);mkHead();
+     add(S(1.15,64),skin,[0,0,0],[1.02,1.06,.98],head);add(S(.75),skin,[0,-.55,.25],[1.15,.8,.9],head);
+     add(new THREE.SphereGeometry(1.2,48,32,0,Math.PI*2,0,Math.PI*.5),hair,[0,.1,-.04],[1.04,1.04,1.04],head);
+     [-1,1].forEach(s=>add(S(.3),hair,[s*1.08,.1,.1],[.4,1.3,.8],head));
+     add(S(.55),hair,[.2,1.18,.35],[1.7,.65,1.1],head).rotation.z=-.25;add(S(.4),hair,[-.45,1.12,.4],[1.3,.6,1],head).rotation.z=.3;
+     ears(skin,1.15);
+     [-1,1].forEach(s=>{eye(s,.43,.12,.97,0x3b2416);add(new THREE.TorusGeometry(.34,.035,12,40),gold,[s*.43,.12,1.08],null,head);
+       add(Bx(.55,.1,.07),hair,[s*.43,.56,1.05],null,head).rotation.z=s*.1;lid(s,.43,.12,.97,skin)});
+     add(Cy(.04,.04,.18),gold,[0,.14,1.1],null,head).rotation.z=Math.PI/2;add(S(.1),skin,[0,-.15,1.12],[1,1.15,.9],head);smile(.3,-.45,1.0,0x8a3b3b)},
+   Robot(){const metal=M(0x9db0c4,{metalness:.7,roughness:.3}),plate=M(0x141b26,{roughness:.4}),g=glowM(css('--accent'));
+     add(Bx(4.2,3,2),metal,[0,-3.3,0]);add(Bx(1.2,.35,.1),g,[0,-2.5,1.02]);add(Cy(.4,.4,.7),plate,[0,-1.3,0]);
+     mkHead();add(Bx(2.5,2.1,2),metal,[0,0,0],null,head);add(Bx(2.1,1.5,.1),plate,[0,.05,1.02],null,head);
+     [-1,1].forEach(s=>{add(S(.25),g,[s*.5,.22,1.1],[1,1,.4],head);lids.push(add(Bx(.62,.62,.08),plate,[s*.5,.22,1.13],[1,.01,1],head));
+       add(Cy(.3,.3,.3),metal,[s*1.4,0,0],null,head).rotation.z=Math.PI/2});
+     for(let k=-2;k<=2;k++)add(Bx(.18,.12,.06),g,[k*.25,-.4,1.08],null,head);
+     add(Cy(.05,.05,.6),metal,[0,1.35,0],null,head);add(S(.14),glowM(css('--accent2')),[0,1.75,0],null,head)},
+   Astronaut(){const suit=M(0xf2f5f8,{roughness:.6});
+     add(S(1,48),suit,[0,-3,0],[2.4,1.8,1.25]);add(Bx(.7,.35,.1),gold,[.9,-2.2,1.2]);add(Bx(.35,.35,.1),M(css('--accent2')),[-.9,-2.2,1.2]);
+     add(new THREE.TorusGeometry(1.15,.22,20,48),suit,[0,-1.4,0]).rotation.x=Math.PI/2;
+     mkHead();add(S(1.0,48),skin,[0,0,0],[1.02,1.06,.98],head);
+     add(new THREE.SphereGeometry(1.05,32,24,0,Math.PI*2,0,Math.PI*.42),hair,[0,.08,-.05],null,head);
+     [-1,1].forEach(s=>{eye(s,.38,.1,.92,0x2a4a7a);lid(s,.38,.1,.92,skin)});add(S(.09),skin,[0,-.15,1.0],[1,1.1,.9],head);smile(.26,-.4,.93,0x8a3b3b);
+     add(S(1.5,48),new THREE.MeshStandardMaterial({color:0x9fdcff,transparent:true,opacity:.2,metalness:.4,roughness:.05}),[0,0,0],[1,1.05,1.02],head);
+     add(Cy(.05,.05,.7),suit,[0,1.7,0],null,head);add(S(.13),glowM(css('--accent2')),[0,2.1,0],null,head)},
+   Cat(){const fur=M(0xf0a35e),cream=M(0xffe9cf),pink=M(0xff9fb0);hoodie(hood);mkHead();
+     add(S(1.2,64),fur,[0,0,0],[1.14,1,1],head);
+     [-1,1].forEach(s=>{add(new THREE.ConeGeometry(.5,1,4),fur,[s*.85,1.05,0],null,head).rotation.z=-s*.35;add(new THREE.ConeGeometry(.28,.6,4),pink,[s*.85,1.0,.15],null,head).rotation.z=-s*.35;
+       eye(s,.5,.2,.98,0x2d6a4f);lid(s,.5,.2,.98,fur);
+       for(let k=0;k<3;k++)add(Cy(.012,.012,.9),dark,[s*1.0,-.3-k*.1,1.0],null,head).rotation.z=Math.PI/2+s*(k-1)*.22;
+       add(S(.12),pink,[s*.7,-.3,.95],[1.4,.8,.4],head)});
+     add(S(.5),cream,[0,-.38,.95],[1.35,.85,.6],head);add(S(.1),pink,[0,-.12,1.25],[1.3,.9,.8],head);
+     [-1,1].forEach(s=>add(new THREE.TorusGeometry(.13,.03,8,16,Math.PI),dark,[s*.13,-.38,1.27],null,head).rotation.z=Math.PI)}
+  };
+  const names=Object.keys(AV);let cur_i=0;const btn=document.getElementById('sw');
+  function build(i){av.clear();AV[names[i]]();btn.textContent='Avatar: '+names[i]+' ↻'}
+  btn.onclick=()=>{cur_i=(cur_i+1)%names.length;build(cur_i)};
+  build(0);
+  // lights
+  sc.add(new THREE.AmbientLight(0xffffff,.7));
+  const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(3,4,6);sc.add(key);
+  const rim=new THREE.PointLight(css('--accent'),2.2,25);rim.position.set(-4,1,-1);sc.add(rim);
+  const rim2=new THREE.PointLight(css('--accent2'),1.8,25);rim2.position.set(4,-1,-1);sc.add(rim2);
+  function fit(){const p=cv.parentElement;r.setSize(p.clientWidth,p.clientHeight,false);cam.aspect=p.clientWidth/p.clientHeight;cam.position.y=-.9;cam.position.z=innerWidth<800?17:14.5;cam.updateProjectionMatrix()}
+  addEventListener('resize',fit);fit();
+  let t=0,blink=0;
+  (function loop(){t+=.016;
+    head.rotation.y+=(mx*.6-head.rotation.y)*.07;
+    head.rotation.x+=(my*.35-head.rotation.x)*.07;
+    head.rotation.z=Math.sin(t*.9)*.03;
+    head.position.y=.2+Math.sin(t*1.5)*.03;
+    sc.rotation.y=Math.sin(t*.4)*.05;
+    if(Math.random()<.008)blink=1; blink*=.88; lids.forEach(l=>l.scale.y=.01+blink*1.1);
+    rim.position.x=-4+Math.sin(t)*1.2;
+    r.render(sc,cam);requestAnimationFrame(loop)})();
+})();
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.3});
+document.querySelectorAll('.item').forEach(i=>io.observe(i));
+document.querySelectorAll('[data-r]').forEach(el=>{el.style.cssText+='opacity:0;transform:translateY(40px);transition:1s';
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){el.style.opacity=1;el.style.transform='none';o.disconnect()}},{threshold:.3}).observe(el)});
+
+/* card spotlight */
+document.querySelectorAll('.card').forEach(c=>c.onmousemove=e=>{const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')});
+
+/* ---------- projects (edit this list) ---------- */
+const projects=[
+ ['Student Learning Dashboard','Python, HTML, CSS, JavaScript, Streamlit','#00e5a8,#0b6e7f','An interactive, game-style learning platform for intermediate students that helps them understand subjects easily, track learning progress and make studying more engaging.'],
+ ['Weather Forecasting App','Python, Weather API, HTML, CSS, JavaScript','#ff7a59,#8a2f4d','A weather application that shows real-time conditions, temperature, humidity and forecasts using API integration.'],
+ ['Personal Portfolio Website','HTML, CSS, JavaScript, Git, GitHub','#7c5cff,#1d2b64','A clean, responsive portfolio site that showcases my education, technical skills, projects and professional profile.']
+];
+$('#track').innerHTML=projects.map((p,i)=>`<div class="proj"><div class="no">0${i+1}</div><h3>${p[0]}</h3><p><b style="color:var(--accent)">${p[1]}</b><br>${p[3]}</p><div class="shot" style="background:linear-gradient(135deg,${p[2]})"><i></i><i></i></div></div>`).join('');
+
+/* ---------- horizontal scroll + timeline ---------- */
+const work=$('#work'),track=$('#track'),prog=$('#prog'),tl=$('#tl'),fill=$('#fill'),dot=$('#dot');
+function onScroll(){
+  const b=work.getBoundingClientRect(), p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));
+  track.style.transform=`translateX(${-p*(Math.max(0,track.scrollWidth-innerWidth+innerWidth*.08))}px)`; prog.style.width=p*100+'%';
+  const t=tl.getBoundingClientRect(), q=Math.min(1,Math.max(0,(innerHeight*.6-t.top)/t.height));
+  fill.style.height=dot.style.top=''; fill.style.height=q*100+'%'; dot.style.top=`calc(${q*100}% - 7px)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* ---------- floating tech chips ---------- */
+const tech=['Python','SQL','HTML','CSS','JavaScript','Flask','Streamlit','DSA','MongoDB','Git','GitHub','Lovable','Claude','Cursor AI','Perplexity','Canva','OpenAI'];
+$('#cloud').innerHTML=tech.map((t,i)=>`<span class="chip" style="left:${(i*37%80)+4}%;top:${(i*53%80)+2}%;animation-delay:${-i*.7}s;animation-duration:${5+i%4}s">${t}</span>`).join('');
+</script>
+</body>
+</html>
